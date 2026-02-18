@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earning Vibe | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #60efff;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        body <script>
+    // User se ID aur Password maangne ke liye
+    let userId = prompt("Apna Earning Vibe ID dalein:");
+    let userPass = prompt("Apna Password dalein:");
+
+    // Aap jo ID/Pass WhatsApp par denge, wo yahan check hoga
+    // Abhi ke liye humne default "admin" rakha hai
+    if (userId === null || userPass === null || userId === "" || userPass === "") {
+        alert("Login zaroori hai!");
+        window.location.href = "index.html";
+    } else {
+        alert("Welcome to Earning Vibe!");
+    }
+</script>
+        {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+
+        /* Top Header */
+        .app-header {
+            padding: 15px 20px;
+            background: var(--card);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo-small {
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        /* Wallet Section */
+        .wallet-card {
+            margin: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, #00ff88, #00bd65);
+            border-radius: 24px;
+            color: #052e16;
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.2);
+            position: relative;
+        }
+        .wallet-card small { font-weight: 600; opacity: 0.8; }
+        .balance-amt { font-size: 2.5rem; font-weight: 900; margin: 5px 0; }
+        .withdraw-btn {
+            background: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Content Sections */
+        .page-content { display: none; padding: 10px 20px; }
+        .page-content.active { display: block; }
+
+        /* Task Cards */
+        .task-card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .task-icon {
+            width: 45px; height: 45px;
+            background: rgba(0,255,136,0.1);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: 1.2rem;
+        }
+        .btn-start {
+            background: var(--primary);
+            color: #052e16;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* Refer Section */
+        .refer-box {
+            background: rgba(96, 239, 255, 0.05);
+            border: 2px dashed var(--secondary);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--card);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            z-index: 1000;
+        }
+        .nav-item {
+            color: var(--text-dim);
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.7rem;
+            transition: 0.3s;
+        }
+        .nav-item i { font-size: 1.4rem; display: block; margin-bottom: 3px; }
+        .nav-item.active { color: var(--primary); }
+
+        /* Profile List */
+        .profile-list { background: var(--card); border-radius: 18px; overflow: hidden; }
+        .profile-item { 
+            padding: 15px 20px; 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-header">
+        <div class="logo-small">EARNING VIBE</div>
+        <div style="background:rgba(0,255,136,0.1); color:var(--primary); padding:5px 12px; border-radius:20px; font-size:0.75rem; font-weight:bold;">
+            <i class="fas fa-check-circle"></i> VERIFIED
+        </div>
+    </div>
+
+    <div id="tasks-page" class="page-content active animate__animated animate__fadeIn">
+        <div class="wallet-card">
+            <small>WALLET BALANCE</small>
+            <div class="balance-amt">₹<span id="bal">0.00</span></div>
+            <button class="withdraw-btn" onclick="checkWithdraw()">WITHDRAW NOW</button>
+        </div>
+
+        <h3 style="font-size: 0.95rem; color: var(--text-dim); margin: 25px 0 15px 5px;">DAILY TASKS</h3>
+        
+        <div class="task-card">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <div class="task-icon"><i class="fab fa-youtube"></i></div>
+                <div>
+                    <div style="font-weight:bold;">YouTube Sub</div>
+                    <small style="color:var(--primary);">+ ₹2.00</small>
+                </div>
+            </div>
+            <button class="btn-start" onclick="doTask(2)">START</button>
+        </div>
+
+        <div class="task-card">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <div class="task-icon"><i class="fas fa-play"></i></div>
+                <div>
+                    <div style="font-weight:bold;">Watch Ad</div>
+                    <small style="color:var(--primary);">+ ₹0.50</small>
+                </div>
+            </div>
+            <button class="btn-start" onclick="doTask(0.5)">WATCH</button>
+        </div>
+    </div>
+
+    <div id="refer-page" class="page-content animate__animated animate__fadeIn">
+        <h2>Invite & Earn</h2>
+        <div class="refer-box">
+            <i class="fas fa-gift" style="font-size: 3rem; color: var(--secondary); margin-bottom: 15px;"></i>
+            <p>Doston ko join karayein aur har verified referral par <span style="color:var(--primary); font-weight:bold;">₹20.00</span> kamayein.</p>
+            <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:10px; margin:15px 0; font-weight:bold; letter-spacing:1px;">
+                CODE: EV-2026
+            </div>
+            <button class="btn-start" style="width:100%" onclick="shareRef()">INVITE ON WHATSAPP</button>
+        </div>
+    </div>
+
+    <div id="profile-page" class="page-content animate__animated animate__fadeIn">
+        <div style="text-align:center; padding:20px 0;">
+            <div style="width:80px; height:80px; background:var(--primary); border-radius:50%; margin:auto; display:flex; align-items:center; justify-content:center; color:#052e16; font-size:2rem; font-weight:bold;">JP</div>
+            <h3 style="margin:10px 0 5px 0;">Jangla Pachari</h3>
+            <small style="color:var(--text-dim);">+91 8210XXXXXX</small>
+        </div>
+
+        <div class="profile-list">
+            <div class="profile-item"><i class="fas fa-history"></i> Transaction History</div>
+            <div class="profile-item"><i class="fas fa-headset"></i> Support Helpdesk</div>
+            <div class="profile-item"><i class="fas fa-shield-alt"></i> Privacy Policy</div>
+            <div class="profile-item" style="color:#ff4757;" onclick="location.href='index.html'"><i class="fas fa-sign-out-alt"></i> Logout</div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="javascript:void(0)" class="nav-item active" onclick="switchTab(event, 'tasks-page')">
+            <i class="fas fa-home"></i>Home
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab(event, 'refer-page')">
+            <i class="fas fa-users"></i>Refer
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="switchTab(event, 'profile-page')">
+            <i class="fas fa-user"></i>Profile
+        </a>
+    </div>
+
+    <script>
+        let currentBalance = 0.00;
+
+        // Tab Switching Logic
+        function switchTab(e, tabId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            e.currentTarget.classList.add('active');
+        }
+
+        // Task Completion Simulation
+        function doTask(reward) {
+            alert("Task Link khul raha hai... Task poora karne ke baad wapas aayein.");
+            setTimeout(() => {
+                let verify = confirm("Kya aapne task poora kar liya?");
+                if(verify) {
+                    currentBalance += reward;
+                    document.getElementById('bal').innerText = currentBalance.toFixed(2);
+                    alert("₹" + reward + " aapke wallet mein add kar diye gaye hain!");
+                }
+            }, 2000);
+        }
+
+        function checkWithdraw() {
+            if(currentBalance < 100) {
+                alert("Nikalne ke liye kam se kam ₹100 hone chahiye.");
+            } else {
+                alert("Withdrawal request bheji gayi!");
+            }
+        }
+
+        function shareRef() {
+            window.open("https://wa.me/?text=Bhai, Earning Vibe join kar aur rozana paise kama! Link: https://earningvibe.netlify.app");
+        }
+    </script>
+</body>
+</html>
